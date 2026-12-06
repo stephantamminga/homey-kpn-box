@@ -45,7 +45,15 @@ host/credentials in its device settings.
 | `ssid` | string | Main Wi-Fi network name |
 | `connected_devices` | number | Active devices (Wi-Fi + wired, `Devices.get`) |
 | `wifi_clients` | number | Active Wi-Fi devices |
+| `wired_clients` | number | Active wired devices |
 | `firewall_level` | enum | `Low` / `Medium` / `High` / `Custom` (`Firewall.getFirewallLevel`) |
+| `wan_gateway` | string | WAN gateway (`NMC.getWANStatus`) |
+| `wan_dns` | string | WAN DNS servers |
+| `wan_ipv6_prefix` | string | WAN IPv6 prefix |
+| `uptime` | number | Uptime in seconds (`DeviceInfo.UpTime`) |
+| `lan_ports` | string | LAN port link status/speed/duplex |
+| `ssid_visible` | boolean (settable) | Main Wi-Fi SSID broadcast on/off |
+| `guest_ssid_visible` | boolean (settable) | Guest Wi-Fi SSID broadcast on/off |
 
 Polling interval is configurable per device (default 30 s).
 
@@ -58,6 +66,19 @@ Polling interval is configurable per device (default 30 s).
 - **Reboot the box** (`NMC.reboot`)
 - **Set firewall level** (`Firewall.setFirewallLevel` + `setFirewallIPv6Level`)
 - **Start / stop WPS pairing** (`NMC.Wifi.startPairing` / `stopPairing`)
+- **Turn 2.4 GHz / 5 GHz Wi-Fi on or off** (`NeMo.Intf.rad2g0/rad5g0.set`)
+- **Set Wi-Fi channel** per band, with bandwidth and standards (`NeMo.Intf.<radio>.setWLANConfig`)
+- **Set guest Wi-Fi time limit** in hours, 0 = no limit (`NMC.WlanTimer.setActivationTimer`)
+- **Turn UPnP on or off** (`Firewall.set`)
+- **Turn "respond to ping on WAN" on or off** (`Firewall.setRespondToPing`)
+- **Turn the Wi-Fi schedule on or off** (`Scheduler.enableSchedule`)
+- **Add / delete a port forward** (`Firewall.setPortForwarding` / `deletePortForwarding`)
+- **Set DMZ to an IP** (empty clears it) (`Firewall.setDMZ` / `deleteDMZ`)
+- **Set the Wi-Fi MAC filter** (off / whitelist) (`NeMo.Intf.lan.setWLANConfig`)
+- **Rename a connected device** (`Devices.Device.<mac>.setName`)
+- **Ring the phones** (`VoiceService.VoiceApplication.ring`)
+- **Check for / install a firmware update** (`WebuiupgradeService.getLatestVersion` / `upgrade`)
+- **Turn an extra Wi-Fi network on or off** by VAP name (`NeMo.Intf.lan.setWLANConfig`)
 - **Set internet access for a device** — block/allow one device like the web UI's parental
   control (`Scheduler.overrideSchedule` / `addSchedule` with `override: Disable`)
 - **Call API method** (advanced) — any `service` / `method` / JSON `parameters`, the equivalent

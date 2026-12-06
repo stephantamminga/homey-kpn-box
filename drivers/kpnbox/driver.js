@@ -15,7 +15,15 @@ const DEVICE_CAPABILITIES = [
   'ssid',
   'connected_devices',
   'wifi_clients',
+  'wired_clients',
   'firewall_level',
+  'wan_gateway',
+  'wan_dns',
+  'wan_ipv6_prefix',
+  'uptime',
+  'lan_ports',
+  'ssid_visible',
+  'guest_ssid_visible',
 ];
 
 class KPNBoxDriver extends Homey.Driver {
@@ -46,6 +54,80 @@ class KPNBoxDriver extends Homey.Driver {
     this.homey.flow
       .getActionCard('stop_wps_pairing')
       .registerRunListener(async ({ device }) => device.stopWpsPairing());
+
+    this.homey.flow
+      .getActionCard('set_radio')
+      .registerRunListener(async ({ device, radio, enabled }) => device.setRadioBand(radio, enabled));
+
+    this.homey.flow
+      .getActionCard('set_wifi_channel')
+      .registerRunListener(async ({ device, radio, channel, bandwidth, standards }) =>
+        device.setWifiChannel(radio, channel, bandwidth, standards));
+
+    this.homey.flow
+      .getActionCard('set_guest_time_limit')
+      .registerRunListener(async ({ device, hours }) => device.setGuestTimeLimit(hours));
+
+    this.homey.flow
+      .getActionCard('set_upnp')
+      .registerRunListener(async ({ device, enabled }) => device.setUpnp(enabled));
+
+    this.homey.flow
+      .getActionCard('set_respond_to_ping')
+      .registerRunListener(async ({ device, enabled }) => device.setRespondToPing(enabled));
+
+    this.homey.flow
+      .getActionCard('set_wifi_schedule')
+      .registerRunListener(async ({ device, enabled }) => device.setWifiSchedule(enabled));
+
+    this.homey.flow
+      .getActionCard('add_port_forward')
+      .registerRunListener(async ({ device, name, external_port, internal_port, ip, protocol, enabled }) =>
+        device.addPortForward(name, external_port, internal_port, ip, protocol, enabled));
+
+    this.homey.flow
+      .getActionCard('delete_port_forward')
+      .registerArgumentAutocompleteListener('rule', async (query, { device }) => {
+        const rules = await device.listPortForwardsForAutocomplete();
+        return rules.filter((r) =>
+          (r.name || '').toLowerCase().includes((query || '').toLowerCase()),
+        );
+      })
+      .registerRunListener(async ({ device, rule }) => device.deletePortForward(rule.id));
+
+    this.homey.flow
+      .getActionCard('set_dmz')
+      .registerRunListener(async ({ device, ip }) => device.setDmz(ip));
+
+    this.homey.flow
+      .getActionCard('set_mac_filter')
+      .registerRunListener(async ({ device, mode, macs }) => device.setMacFilter(mode, macs));
+
+    this.homey.flow
+      .getActionCard('rename_device')
+      .registerArgumentAutocompleteListener('mac', async (query, { device }) => {
+        const devices = await device.listDevicesForAutocomplete();
+        return devices.filter((d) =>
+          (d.name || '').toLowerCase().includes((query || '').toLowerCase()),
+        );
+      })
+      .registerRunListener(async ({ device, mac, name }) => device.renameDevice(mac, name));
+
+    this.homey.flow
+      .getActionCard('ring_phones')
+      .registerRunListener(async ({ device }) => device.ringPhones());
+
+    this.homey.flow
+      .getActionCard('check_firmware')
+      .registerRunListener(async ({ device }) => device.checkFirmware());
+
+    this.homey.flow
+      .getActionCard('install_firmware')
+      .registerRunListener(async ({ device }) => device.installFirmware());
+
+    this.homey.flow
+      .getActionCard('set_extra_vap')
+      .registerRunListener(async ({ device, vap, enabled }) => device.setExtraVap(vap, enabled));
 
     this.homey.flow
       .getActionCard('set_internet_access')

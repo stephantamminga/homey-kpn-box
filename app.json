@@ -17,8 +17,24 @@
   "brandColor": "#00A651",
   "category": "internet",
   "tags": {
-    "en": ["kpn", "router", "sagemcom", "box", "wifi", "firewall", "internet"],
-    "nl": ["kpn", "router", "sagemcom", "box", "wifi", "firewall", "internet"]
+    "en": [
+      "kpn",
+      "router",
+      "sagemcom",
+      "box",
+      "wifi",
+      "firewall",
+      "internet"
+    ],
+    "nl": [
+      "kpn",
+      "router",
+      "sagemcom",
+      "box",
+      "wifi",
+      "firewall",
+      "internet"
+    ]
   },
   "permissions": [],
   "images": {
@@ -108,13 +124,119 @@
         "nl": "Firewallniveau"
       },
       "values": [
-        { "id": "Low", "title": { "en": "Low", "nl": "Laag" } },
-        { "id": "Medium", "title": { "en": "Medium", "nl": "Middel" } },
-        { "id": "High", "title": { "en": "High", "nl": "Hoog" } },
-        { "id": "Custom", "title": { "en": "Custom", "nl": "Aangepast" } }
+        {
+          "id": "Low",
+          "title": {
+            "en": "Low",
+            "nl": "Laag"
+          }
+        },
+        {
+          "id": "Medium",
+          "title": {
+            "en": "Medium",
+            "nl": "Middel"
+          }
+        },
+        {
+          "id": "High",
+          "title": {
+            "en": "High",
+            "nl": "Hoog"
+          }
+        },
+        {
+          "id": "Custom",
+          "title": {
+            "en": "Custom",
+            "nl": "Aangepast"
+          }
+        }
       ],
       "getable": true,
       "setable": false
+    },
+    "wan_gateway": {
+      "type": "string",
+      "title": {
+        "en": "WAN gateway",
+        "nl": "WAN-gateway"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "wan_dns": {
+      "type": "string",
+      "title": {
+        "en": "WAN DNS servers",
+        "nl": "WAN-DNS-servers"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "wan_ipv6_prefix": {
+      "type": "string",
+      "title": {
+        "en": "WAN IPv6 prefix",
+        "nl": "WAN-IPv6-prefix"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "uptime": {
+      "type": "number",
+      "title": {
+        "en": "Uptime (seconds)",
+        "nl": "Uptime (seconden)"
+      },
+      "min": 0,
+      "max": 999999999,
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true
+    },
+    "wired_clients": {
+      "type": "number",
+      "title": {
+        "en": "Wired clients",
+        "nl": "Bekabelde clients"
+      },
+      "min": 0,
+      "max": 500,
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true
+    },
+    "lan_ports": {
+      "type": "string",
+      "title": {
+        "en": "LAN port link status",
+        "nl": "LAN-poort-linkstatus"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "ssid_visible": {
+      "type": "boolean",
+      "title": {
+        "en": "Wi-Fi network visible (SSID broadcast)",
+        "nl": "Wifi-netwerk zichtbaar (SSID-uitzending)"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": true
+    },
+    "guest_ssid_visible": {
+      "type": "boolean",
+      "title": {
+        "en": "Guest Wi-Fi visible (SSID broadcast)",
+        "nl": "Gast-wifi zichtbaar (SSID-uitzending)"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": true
     }
   },
   "drivers": [
@@ -135,7 +257,15 @@
         "ssid",
         "connected_devices",
         "wifi_clients",
-        "firewall_level"
+        "firewall_level",
+        "wan_gateway",
+        "wan_dns",
+        "wan_ipv6_prefix",
+        "uptime",
+        "wired_clients",
+        "lan_ports",
+        "ssid_visible",
+        "guest_ssid_visible"
       ],
       "capabilitiesOptions": {
         "onoff": {
@@ -413,6 +543,597 @@
               "en": "e.g. {\"Enable\": true} (optional)",
               "nl": "bijv. {\"Enable\": true} (optioneel)"
             }
+          }
+        ]
+      },
+      {
+        "id": "set_radio",
+        "title": {
+          "en": "Turn [[radio]] Wi-Fi [[enabled]]",
+          "nl": "Zet [[radio]] wifi [[enabled]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "radio",
+            "type": "dropdown",
+            "title": {
+              "en": "Band",
+              "nl": "Band"
+            },
+            "values": [
+              {
+                "id": "2g",
+                "label": {
+                  "en": "2.4 GHz",
+                  "nl": "2.4 GHz"
+                }
+              },
+              {
+                "id": "5g",
+                "label": {
+                  "en": "5 GHz",
+                  "nl": "5 GHz"
+                }
+              }
+            ]
+          },
+          {
+            "name": "enabled",
+            "type": "checkbox",
+            "title": {
+              "en": "Wi-Fi enabled",
+              "nl": "Wifi ingeschakeld"
+            },
+            "value": true
+          }
+        ],
+        "titleFormatted": {
+          "en": "Turn [[radio]] Wi-Fi [[enabled]]",
+          "nl": "Zet [[radio]] wifi [[enabled]]"
+        }
+      },
+      {
+        "id": "set_wifi_channel",
+        "title": {
+          "en": "Set [[radio]] Wi-Fi channel to [[channel]] ([[bandwidth]], [[standards]])",
+          "nl": "Stel [[radio]] wifi-kanaal in op [[channel]] ([[bandwidth]], [[standards]])"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "radio",
+            "type": "dropdown",
+            "title": {
+              "en": "Band",
+              "nl": "Band"
+            },
+            "values": [
+              {
+                "id": "2g",
+                "label": {
+                  "en": "2.4 GHz",
+                  "nl": "2.4 GHz"
+                }
+              },
+              {
+                "id": "5g",
+                "label": {
+                  "en": "5 GHz",
+                  "nl": "5 GHz"
+                }
+              }
+            ]
+          },
+          {
+            "name": "channel",
+            "type": "number",
+            "title": {
+              "en": "Channel",
+              "nl": "Kanaal"
+            },
+            "placeholder": {
+              "en": "0 = automatic",
+              "nl": "0 = automatisch"
+            },
+            "min": 0,
+            "max": 165
+          },
+          {
+            "name": "bandwidth",
+            "type": "dropdown",
+            "title": {
+              "en": "Bandwidth",
+              "nl": "Bandbreedte"
+            },
+            "values": [
+              {
+                "id": "Auto",
+                "label": {
+                  "en": "Auto",
+                  "nl": "Auto"
+                }
+              },
+              {
+                "id": "20MHz",
+                "label": "20MHz"
+              },
+              {
+                "id": "40MHz",
+                "label": "40MHz"
+              },
+              {
+                "id": "80MHz",
+                "label": "80MHz"
+              },
+              {
+                "id": "160MHz",
+                "label": "160MHz"
+              }
+            ]
+          },
+          {
+            "name": "standards",
+            "type": "text",
+            "title": {
+              "en": "Standards (optional)",
+              "nl": "Standaarden (optioneel)"
+            },
+            "placeholder": {
+              "en": "e.g. g,n or a,n,ac,ax",
+              "nl": "bijv. g,n of a,n,ac,ax"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set [[radio]] Wi-Fi channel to [[channel]] ([[bandwidth]], [[standards]])",
+          "nl": "Stel [[radio]] wifi-kanaal in op [[channel]] ([[bandwidth]], [[standards]])"
+        }
+      },
+      {
+        "id": "set_guest_time_limit",
+        "title": {
+          "en": "Set guest Wi-Fi time limit to [[hours]] hours",
+          "nl": "Stel tijdslimiet gast-wifi in op [[hours]] uur"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "hours",
+            "type": "number",
+            "title": {
+              "en": "Hours",
+              "nl": "Uren"
+            },
+            "placeholder": {
+              "en": "0 = no limit",
+              "nl": "0 = geen limiet"
+            },
+            "min": 0,
+            "max": 24
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set guest Wi-Fi time limit to [[hours]] hours",
+          "nl": "Stel tijdslimiet gast-wifi in op [[hours]] uur"
+        }
+      },
+      {
+        "id": "set_upnp",
+        "title": {
+          "en": "Turn UPnP [[enabled]]",
+          "nl": "Zet UPnP [[enabled]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "enabled",
+            "type": "checkbox",
+            "title": {
+              "en": "UPnP enabled",
+              "nl": "UPnP ingeschakeld"
+            },
+            "value": true
+          }
+        ],
+        "titleFormatted": {
+          "en": "Turn UPnP [[enabled]]",
+          "nl": "Zet UPnP [[enabled]]"
+        }
+      },
+      {
+        "id": "set_respond_to_ping",
+        "title": {
+          "en": "Turn 'respond to ping on WAN' [[enabled]]",
+          "nl": "Zet 'reageer op ping via WAN' [[enabled]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "enabled",
+            "type": "checkbox",
+            "title": {
+              "en": "Respond to ping",
+              "nl": "Reageer op ping"
+            },
+            "value": true
+          }
+        ],
+        "titleFormatted": {
+          "en": "Turn 'respond to ping on WAN' [[enabled]]",
+          "nl": "Zet 'reageer op ping via WAN' [[enabled]]"
+        }
+      },
+      {
+        "id": "set_wifi_schedule",
+        "title": {
+          "en": "Turn Wi-Fi schedule [[enabled]]",
+          "nl": "Zet wifi-tijdschema [[enabled]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "enabled",
+            "type": "checkbox",
+            "title": {
+              "en": "Wi-Fi schedule enabled",
+              "nl": "Wifi-tijdschema ingeschakeld"
+            },
+            "value": true
+          }
+        ],
+        "titleFormatted": {
+          "en": "Turn Wi-Fi schedule [[enabled]]",
+          "nl": "Zet wifi-tijdschema [[enabled]]"
+        }
+      },
+      {
+        "id": "add_port_forward",
+        "title": {
+          "en": "Add port forward [[name]] ([[protocol]]): [[external_port]] to [[ip]]:[[internal_port]] ([[enabled]])",
+          "nl": "Voeg port forward [[name]] ([[protocol]]) toe: [[external_port]] naar [[ip]]:[[internal_port]] ([[enabled]])"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "title": {
+              "en": "Name",
+              "nl": "Naam"
+            },
+            "placeholder": {
+              "en": "e.g. Web server",
+              "nl": "bijv. Webserver"
+            }
+          },
+          {
+            "name": "external_port",
+            "type": "number",
+            "title": {
+              "en": "External port",
+              "nl": "Externe poort"
+            },
+            "min": 1,
+            "max": 65535
+          },
+          {
+            "name": "internal_port",
+            "type": "number",
+            "title": {
+              "en": "Internal port",
+              "nl": "Interne poort"
+            },
+            "min": 1,
+            "max": 65535
+          },
+          {
+            "name": "ip",
+            "type": "text",
+            "title": {
+              "en": "Internal IP address",
+              "nl": "Intern IP-adres"
+            },
+            "placeholder": {
+              "en": "e.g. 192.168.2.10",
+              "nl": "bijv. 192.168.2.10"
+            }
+          },
+          {
+            "name": "protocol",
+            "type": "dropdown",
+            "title": {
+              "en": "Protocol",
+              "nl": "Protocol"
+            },
+            "values": [
+              {
+                "id": "TCP",
+                "label": "TCP"
+              },
+              {
+                "id": "UDP",
+                "label": "UDP"
+              },
+              {
+                "id": "TCP/UDP",
+                "label": "TCP/UDP"
+              }
+            ]
+          },
+          {
+            "name": "enabled",
+            "type": "checkbox",
+            "title": {
+              "en": "Rule enabled",
+              "nl": "Regel ingeschakeld"
+            },
+            "value": true
+          }
+        ],
+        "titleFormatted": {
+          "en": "Add port forward [[name]] ([[protocol]]): [[external_port]] to [[ip]]:[[internal_port]] ([[enabled]])",
+          "nl": "Voeg port forward [[name]] ([[protocol]]) toe: [[external_port]] naar [[ip]]:[[internal_port]] ([[enabled]])"
+        }
+      },
+      {
+        "id": "delete_port_forward",
+        "title": {
+          "en": "Delete port forward [[rule]]",
+          "nl": "Verwijder port forward [[rule]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "rule",
+            "type": "autocomplete",
+            "title": {
+              "en": "Rule",
+              "nl": "Regel"
+            },
+            "placeholder": {
+              "en": "Select a port forward",
+              "nl": "Selecteer een port forward"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Delete port forward [[rule]]",
+          "nl": "Verwijder port forward [[rule]]"
+        }
+      },
+      {
+        "id": "set_dmz",
+        "title": {
+          "en": "Set DMZ to [[ip]]",
+          "nl": "Stel DMZ in op [[ip]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "ip",
+            "type": "text",
+            "title": {
+              "en": "IP address",
+              "nl": "IP-adres"
+            },
+            "placeholder": {
+              "en": "Empty to clear DMZ",
+              "nl": "Leeg om DMZ te wissen"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set DMZ to [[ip]]",
+          "nl": "Stel DMZ in op [[ip]]"
+        }
+      },
+      {
+        "id": "set_mac_filter",
+        "title": {
+          "en": "Set Wi-Fi MAC filter to [[mode]]: [[macs]]",
+          "nl": "Stel wifi-MAC-filter in op [[mode]]: [[macs]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus"
+            },
+            "values": [
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "whitelist",
+                "label": {
+                  "en": "Whitelist (only listed MACs)",
+                  "nl": "Whitelist (alleen vermelde MACs)"
+                }
+              }
+            ]
+          },
+          {
+            "name": "macs",
+            "type": "text",
+            "title": {
+              "en": "MAC addresses (comma-separated)",
+              "nl": "MAC-adressen (komma-gescheiden)"
+            },
+            "placeholder": {
+              "en": "e.g. AA:BB:CC:DD:EE:FF, 11:22:33:44:55:66",
+              "nl": "bijv. AA:BB:CC:DD:EE:FF, 11:22:33:44:55:66"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set Wi-Fi MAC filter to [[mode]]: [[macs]]",
+          "nl": "Stel wifi-MAC-filter in op [[mode]]: [[macs]]"
+        }
+      },
+      {
+        "id": "rename_device",
+        "title": {
+          "en": "Rename [[mac]] to [[name]]",
+          "nl": "Hernoem [[mac]] naar [[name]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "mac",
+            "type": "autocomplete",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat"
+            },
+            "placeholder": {
+              "en": "Select a connected device",
+              "nl": "Selecteer een verbonden apparaat"
+            }
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "title": {
+              "en": "New name",
+              "nl": "Nieuwe naam"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Rename [[mac]] to [[name]]",
+          "nl": "Hernoem [[mac]] naar [[name]]"
+        }
+      },
+      {
+        "id": "ring_phones",
+        "title": {
+          "en": "Ring the phones",
+          "nl": "Laat de telefoons rinkelen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          }
+        ]
+      },
+      {
+        "id": "check_firmware",
+        "title": {
+          "en": "Check for firmware update",
+          "nl": "Controleer op firmware-update"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          }
+        ]
+      },
+      {
+        "id": "install_firmware",
+        "title": {
+          "en": "Install firmware update",
+          "nl": "Installeer firmware-update"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          }
+        ]
+      },
+      {
+        "id": "set_extra_vap",
+        "title": {
+          "en": "Turn extra Wi-Fi network [[vap]] [[enabled]]",
+          "nl": "Zet extra wifi-netwerk [[vap]] [[enabled]]"
+        },
+        "titleFormatted": {
+          "en": "Turn extra Wi-Fi network [[vap]] [[enabled]]",
+          "nl": "Zet extra wifi-netwerk [[vap]] [[enabled]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "vap",
+            "type": "text",
+            "title": {
+              "en": "Network (VAP name)",
+              "nl": "Netwerk (VAP-naam)"
+            },
+            "placeholder": {
+              "en": "e.g. vap2g0extra",
+              "nl": "bijv. vap2g0extra"
+            }
+          },
+          {
+            "name": "enabled",
+            "type": "checkbox",
+            "title": {
+              "en": "Enabled",
+              "nl": "Ingeschakeld"
+            },
+            "value": true
           }
         ]
       }
