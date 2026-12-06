@@ -79,20 +79,26 @@ class KPNBoxDriver extends Homey.Driver {
     let credentials = null;
     let boxInfo = null;
 
-    // Called by the custom connect view (drivers/kpnbox/pair/connect.html)
-    session.setHandler('connect', async (data) => {
-      const host = String(data.host || '').trim();
-      const username = String(data.username || 'admin').trim();
-      const password = String(data.password || '');
-      if (!host || !password) throw new Error('Host and password are required');
+    // Called by the built-in login_credentials template
+    session.setHandler('login', async ({ username, password }) => {
+      username = String(username || '').trim() ||
+        String(this.homey.settings.get('default_username') || '').trim() || 'admin';
+      password = String(password || '');
+      const host = String(this.homey.settings.get('default_host') || '').trim() || '192.168.2.254';
+      if (!password) throw new Error(this.homey.__('error.login_failed'));
 
       const api = new KPNBoxAPI({ host, username, password });
       try {
         await api.login();
         boxInfo = await api.deviceInfo();
       } catch (err) {
-        this.error('Pairing: connect failed:', err.message);
-        throw new Error(err.message || 'Could not connect to the box');
+        this.error('Pairing: login failed:', err.message);
+        if (err instanceof KPNBoxAPI.KPNBoxAuthError) {
+          throw new Error(this.homey.__('error.login_failed'));
+        }
+        throw new Error(
+          `${err.message} (${host}) — check the IP address in the KPN Box app settings`,
+        );
       }
       credentials = { host, username, password };
       return true;

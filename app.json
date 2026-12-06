@@ -1,7 +1,7 @@
 {
   "id": "com.kpnbox.homey",
   "version": "1.0.0",
-  "compatibility": ">=10.0.0",
+  "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
     "local"
@@ -15,7 +15,7 @@
     "nl": "Bewaak en bedien je KPN Box (Sagemcom F@st) router via de lokale API: Wi-Fi en gastnetwerk, internetstatus, WAN-IP, firewallniveau, verbonden apparaten en acties zoals herstarten, WPS-koppeling, internettoegang per apparaat en ruwe API-calls."
   },
   "brandColor": "#00A651",
-  "category": "network",
+  "category": "internet",
   "tags": {
     "en": ["kpn", "router", "sagemcom", "box", "wifi", "firewall", "internet"],
     "nl": ["kpn", "router", "sagemcom", "box", "wifi", "firewall", "internet"]
@@ -163,7 +163,30 @@
       ],
       "pair": [
         {
-          "id": "connect"
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "title": {
+              "en": "Connect to your KPN Box",
+              "nl": "Verbind met je KPN Box"
+            },
+            "usernameLabel": {
+              "en": "Admin username",
+              "nl": "Admin-gebruikersnaam"
+            },
+            "usernamePlaceholder": {
+              "en": "admin",
+              "nl": "admin"
+            },
+            "passwordLabel": {
+              "en": "Admin password",
+              "nl": "Admin-wachtwoord"
+            },
+            "passwordPlaceholder": {
+              "en": "Password on the sticker",
+              "nl": "Wachtwoord op de sticker"
+            }
+          }
         },
         {
           "id": "list_devices",
@@ -198,6 +221,10 @@
       {
         "id": "firewall_level_is",
         "title": {
+          "en": "Firewall level is [[level]]",
+          "nl": "Firewallniveau is [[level]]"
+        },
+        "titleFormatted": {
           "en": "Firewall level is [[level]]",
           "nl": "Firewallniveau is [[level]]"
         },
@@ -240,6 +267,10 @@
       {
         "id": "set_firewall_level",
         "title": {
+          "en": "Set firewall level to [[level]]",
+          "nl": "Stel firewallniveau in op [[level]]"
+        },
+        "titleFormatted": {
           "en": "Set firewall level to [[level]]",
           "nl": "Stel firewallniveau in op [[level]]"
         },
@@ -294,8 +325,12 @@
       {
         "id": "set_internet_access",
         "title": {
-          "en": "Set internet access for [[mac]]",
-          "nl": "Stel internettoegang in voor [[mac]]"
+          "en": "Set internet access for [[mac]] to [[allowed]]",
+          "nl": "Stel internettoegang voor [[mac]] in op [[allowed]]"
+        },
+        "titleFormatted": {
+          "en": "Set internet access for [[mac]] to [[allowed]]",
+          "nl": "Stel internettoegang voor [[mac]] in op [[allowed]]"
         },
         "args": [
           {
@@ -329,8 +364,12 @@
       {
         "id": "call_method",
         "title": {
-          "en": "Call API method [[service]].[[method]]",
-          "nl": "Roep API-methode [[service]].[[method]] aan"
+          "en": "Call API method [[service]].[[method]] with [[parameters]]",
+          "nl": "Roep API-methode [[service]].[[method]] aan met [[parameters]]"
+        },
+        "titleFormatted": {
+          "en": "Call API method [[service]].[[method]] with [[parameters]]",
+          "nl": "Roep API-methode [[service]].[[method]] aan met [[parameters]]"
         },
         "advanced": true,
         "args": [

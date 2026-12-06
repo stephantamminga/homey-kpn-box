@@ -25,11 +25,12 @@ Fully local: the app talks to `http://<box-ip>/ws/NeMo/Intf/lan:getMIBs` with
 
 ## Pairing
 
-Add the app in Homey, then add a device → **KPN Box**. Enter the box address (default
-`192.168.2.254`), username (default `admin`) and the admin password from the sticker on the
-bottom of the box. The app logs in, reads `DeviceInfo.get` and adds the box as one device
-(keyed by serial number). Defaults for new pairings can be changed on the app's settings page;
-a paired box keeps its own host/credentials in its device settings.
+Add the app in Homey, then add a device → **KPN Box**. Enter the admin username (default
+`admin`) and the admin password from the sticker on the bottom of the box. The app logs in
+at the address from its settings page (default `192.168.2.254`), reads `DeviceInfo.get` and
+adds the box as one device (keyed by serial number). The default address and username for
+new pairings can be changed on the app's settings page; a paired box keeps its own
+host/credentials in its device settings.
 
 ## Device capabilities
 

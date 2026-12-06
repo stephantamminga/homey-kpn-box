@@ -53,8 +53,9 @@
 <body>
   <h2>KPN Box</h2>
   <p>
-    These defaults are pre-filled when you pair a new box. To change the address or
-    credentials of an already paired box, open that device's settings instead.
+    The default IP address and username are used when you pair a new box. To
+    change the address or credentials of an already paired box, open that
+    device's settings instead.
   </p>
 
   <label for="default_host">Default IP address</label>
@@ -62,9 +63,6 @@
 
   <label for="default_username">Default username</label>
   <input id="default_username" type="text" placeholder="admin" />
-
-  <label for="default_password">Default password</label>
-  <input id="default_password" type="password" placeholder="Password on the sticker" />
 
   <label for="poll_interval">Poll interval (seconds)</label>
   <input id="poll_interval" type="number" min="10" max="3600" step="5" />
@@ -74,7 +72,7 @@
 
   <script>
     function onHomeyReady(Homey) {
-      var fields = ['default_host', 'default_username', 'default_password', 'poll_interval'];
+      var fields = ['default_host', 'default_username', 'poll_interval'];
       var pending = fields.length;
       fields.forEach(function (key) {
         Homey.get(key, function (err, value) {
