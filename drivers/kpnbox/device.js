@@ -24,6 +24,7 @@ class KPNBoxDevice extends Homey.Device {
     this._api = null;
     this._timer = null;
     this._polling = false;
+    this._lastConnectivity = null;
 
     try {
       this._api = this._createApi();
@@ -146,6 +147,13 @@ class KPNBoxDevice extends Homey.Device {
       // Internet connectivity
       const connected = wan.ConnectionState === 'Connected' && wan.LinkState === 'up';
       await this.setCapabilityValue('alarm_connectivity', connected);
+      if (this._lastConnectivity !== null && this._lastConnectivity !== connected) {
+        const card = this.homey.flow.getTriggerCard(
+          connected ? 'internet_connected' : 'internet_disconnected',
+        );
+        card.trigger(this, {}).catch((err) => this.error('Trigger failed:', err.message));
+      }
+      this._lastConnectivity = connected;
 
       // Guest Wi-Fi
       const guestOn = Object.values(guestVaps).some((v) => v && v.Enable === true);
@@ -156,14 +164,19 @@ class KPNBoxDevice extends Homey.Device {
       await this.setCapabilityValue('wan_state', wan.ConnectionState || null);
       await this.setCapabilityValue('wan_gateway', wan.Gateway || wan.DefaultGateway || null);
       const dns = wan.DNS || wan.DNSServers || null;
-      await this.setCapabilityValue('wan_dns', Array.isArray(dns) ? dns.join(', ') : dns);
-      await this.setCapabilityValue('wan_ipv6_prefix', wan.IPv6Prefix || wan.IPAddressV6 || null);
+      const dnsList = Array.isArray(dns) ? dns : (dns ? [dns] : []);
+      const dnsLabel = dnsList.length === 0 ? null
+        : dnsList.length === 1 ? String(dnsList[0])
+        : `${dnsList[0]} (+${dnsList.length - 1})`;
+      await this.setCapabilityValue('wan_dns', dnsLabel);
+      const v6 = wan.IPv6Prefix || wan.IPAddressV6 || null;
+      await this.setCapabilityValue('wan_ipv6_prefix', v6 ? String(v6).replace(/::0*$/, '::') : null);
       await this.setCapabilityValue('firmware_version', info.SoftwareVersion || null);
       await this.setCapabilityValue('uptime', typeof info.UpTime === 'number' ? info.UpTime : null);
 
-      // LAN port link status, e.g. "eth1:up 1000FD ..."
+      // LAN port link status, compact: "eth0:up eth1:down ..."
       const lanPorts = Object.entries(eth || {})
-        .map(([port, p]) => `${port}:${p.Status || p.LinkStatus || '?'}${p.Speed ? ` ${p.Speed}` : ''}${p.Duplex ? p.Duplex : ''}`)
+        .map(([port, p]) => `${port}:${(p.Status || p.LinkStatus || '?').toLowerCase()}`)
         .join(' ');
       await this.setCapabilityValue('lan_ports', lanPorts || null);
 

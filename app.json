@@ -333,6 +333,36 @@
     }
   ],
   "flow": {
+    "triggers": [
+      {
+        "id": "internet_connected",
+        "title": {
+          "en": "Internet connected",
+          "nl": "Internet verbonden"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          }
+        ]
+      },
+      {
+        "id": "internet_disconnected",
+        "title": {
+          "en": "Internet disconnected",
+          "nl": "Internet niet verbonden"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          }
+        ]
+      }
+    ],
     "conditions": [
       {
         "id": "internet_connected",
