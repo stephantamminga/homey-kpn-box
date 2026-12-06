@@ -1,0 +1,25 @@
+{
+  "pair": {
+    "connect": {
+      "title": "Verbind met je KPN Box",
+      "description": "Vul het adres van de box in en het admin-wachtwoord van de sticker op de onderkant van de box.",
+      "host": "IP-adres",
+      "username": "Gebruikersnaam",
+      "password": "Wachtwoord",
+      "button": "Verbinden"
+    },
+    "list_devices": {
+      "title": "Selecteer je KPN Box",
+      "loading": "Verbinden met de box...",
+      "no_devices": "Geen box gevonden. Controleer het adres en wachtwoord en of de box online is."
+    }
+  },
+  "settings": {
+    "saved_reconnected": "Instellingen opgeslagen, opnieuw verbonden met de box"
+  },
+  "error": {
+    "login_failed": "Inloggen mislukt. Controleer de gegevens in de apparaatinstellingen.",
+    "not_connected": "Niet verbonden met de box. Controleer de apparaatinstellingen.",
+    "api_error": "KPN Box API-fout: {{message}}"
+  }
+}

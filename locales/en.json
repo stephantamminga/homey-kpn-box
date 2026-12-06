@@ -1,0 +1,25 @@
+{
+  "pair": {
+    "connect": {
+      "title": "Connect to your KPN Box",
+      "description": "Enter the address of the box and the admin password from the sticker on the bottom of the box.",
+      "host": "IP address",
+      "username": "Username",
+      "password": "Password",
+      "button": "Connect"
+    },
+    "list_devices": {
+      "title": "Select your KPN Box",
+      "loading": "Connecting to the box...",
+      "no_devices": "No box found. Check the address and password, and make sure the box is online."
+    }
+  },
+  "settings": {
+    "saved_reconnected": "Settings saved, reconnected to the box"
+  },
+  "error": {
+    "login_failed": "Login failed. Check the credentials in the device settings.",
+    "not_connected": "Not connected to the box. Check the device settings.",
+    "api_error": "KPN Box API error: {{message}}"
+  }
+}

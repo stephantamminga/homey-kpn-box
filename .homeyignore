@@ -1,0 +1,10 @@
+.git
+.gitignore
+node_modules
+*.tgz
+.homeyplugins
+.DS_Store
+*.log
+README.md
+.homeyignore
+.homeychangelog.json

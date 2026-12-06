@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <script src="/homey.js" data-origin="settings"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 24px;
+      background: #fff;
+      color: #1a1a1a;
+      max-width: 480px;
+    }
+    h2 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    p { font-size: 13px; color: #888; margin-bottom: 20px; line-height: 1.6; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: #fafafa;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+    input:focus { border-color: #00A651; }
+    button {
+      padding: 10px 22px;
+      background: #00A651;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #008f45; }
+    #msg { font-size: 13px; color: #00A651; margin-left: 12px; display: none; }
+  </style>
+</head>
+<body>
+  <h2>KPN Box</h2>
+  <p>
+    These defaults are pre-filled when you pair a new box. To change the address or
+    credentials of an already paired box, open that device's settings instead.
+  </p>
+
+  <label for="default_host">Default IP address</label>
+  <input id="default_host" type="text" placeholder="192.168.2.254" />
+
+  <label for="default_username">Default username</label>
+  <input id="default_username" type="text" placeholder="admin" />
+
+  <label for="default_password">Default password</label>
+  <input id="default_password" type="password" placeholder="Password on the sticker" />
+
+  <label for="poll_interval">Poll interval (seconds)</label>
+  <input id="poll_interval" type="number" min="10" max="3600" step="5" />
+
+  <button id="save">Save</button>
+  <span id="msg">Saved</span>
+
+  <script>
+    function onHomeyReady(Homey) {
+      var fields = ['default_host', 'default_username', 'default_password', 'poll_interval'];
+      var pending = fields.length;
+      fields.forEach(function (key) {
+        Homey.get(key, function (err, value) {
+          if (!err && value !== null && value !== undefined) {
+            document.getElementById(key).value = value;
+          }
+          if (--pending === 0) Homey.ready();
+        });
+      });
+
+      document.getElementById('save').addEventListener('click', function () {
+        var values = {};
+        fields.forEach(function (key) {
+          var el = document.getElementById(key);
+          values[key] = key === 'poll_interval' ? Number(el.value) || 30 : el.value;
+        });
+        var done = 0;
+        fields.forEach(function (key) {
+          Homey.set(key, values[key], function (err) {
+            if (err) return Homey.alert(err.message);
+            if (++done === fields.length) {
+              var msg = document.getElementById('msg');
+              msg.style.display = 'inline';
+              setTimeout(function () { msg.style.display = 'none'; }, 2000);
+            }
+          });
+        });
+      });
+    }
+  </script>
+</body>
+</html>

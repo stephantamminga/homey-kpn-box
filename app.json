@@ -1,0 +1,382 @@
+{
+  "id": "com.kpnbox.homey",
+  "version": "1.0.0",
+  "compatibility": ">=10.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "KPN Box",
+    "nl": "KPN Box"
+  },
+  "description": {
+    "en": "Monitor and control your KPN Box (Sagemcom F@st) router over its local API: Wi-Fi and guest network switches, internet status, WAN IP, firewall level, connected devices, and actions like reboot, WPS pairing, per-device internet access and raw API calls.",
+    "nl": "Bewaak en bedien je KPN Box (Sagemcom F@st) router via de lokale API: Wi-Fi en gastnetwerk, internetstatus, WAN-IP, firewallniveau, verbonden apparaten en acties zoals herstarten, WPS-koppeling, internettoegang per apparaat en ruwe API-calls."
+  },
+  "brandColor": "#00A651",
+  "category": "network",
+  "tags": {
+    "en": ["kpn", "router", "sagemcom", "box", "wifi", "firewall", "internet"],
+    "nl": ["kpn", "router", "sagemcom", "box", "wifi", "firewall", "internet"]
+  },
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png"
+  },
+  "author": {
+    "name": "KPN Box Homey contributors"
+  },
+  "capabilities": {
+    "guest_wifi": {
+      "type": "boolean",
+      "title": {
+        "en": "Guest Wi-Fi",
+        "nl": "Gast wifi"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": true
+    },
+    "wan_ip": {
+      "type": "string",
+      "title": {
+        "en": "WAN IP address",
+        "nl": "WAN-IP-adres"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "wan_state": {
+      "type": "string",
+      "title": {
+        "en": "WAN connection state",
+        "nl": "WAN-verbindingsstatus"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "firmware_version": {
+      "type": "string",
+      "title": {
+        "en": "Firmware version",
+        "nl": "Firmwareversie"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "ssid": {
+      "type": "string",
+      "title": {
+        "en": "Wi-Fi network name (SSID)",
+        "nl": "Wi-Fi-netwerknaam (SSID)"
+      },
+      "getable": true,
+      "setable": false
+    },
+    "connected_devices": {
+      "type": "number",
+      "title": {
+        "en": "Connected devices",
+        "nl": "Verbonden apparaten"
+      },
+      "min": 0,
+      "max": 500,
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true
+    },
+    "wifi_clients": {
+      "type": "number",
+      "title": {
+        "en": "Wi-Fi clients",
+        "nl": "Wi-Fi-clients"
+      },
+      "min": 0,
+      "max": 500,
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true
+    },
+    "firewall_level": {
+      "type": "enum",
+      "title": {
+        "en": "Firewall level",
+        "nl": "Firewallniveau"
+      },
+      "values": [
+        { "id": "Low", "title": { "en": "Low", "nl": "Laag" } },
+        { "id": "Medium", "title": { "en": "Medium", "nl": "Middel" } },
+        { "id": "High", "title": { "en": "High", "nl": "Hoog" } },
+        { "id": "Custom", "title": { "en": "Custom", "nl": "Aangepast" } }
+      ],
+      "getable": true,
+      "setable": false
+    }
+  },
+  "drivers": [
+    {
+      "id": "kpnbox",
+      "name": {
+        "en": "KPN Box",
+        "nl": "KPN Box"
+      },
+      "class": "networkrouter",
+      "capabilities": [
+        "onoff",
+        "alarm_connectivity",
+        "guest_wifi",
+        "wan_ip",
+        "wan_state",
+        "firmware_version",
+        "ssid",
+        "connected_devices",
+        "wifi_clients",
+        "firewall_level"
+      ],
+      "capabilitiesOptions": {
+        "onoff": {
+          "title": {
+            "en": "Wi-Fi",
+            "nl": "Wi-Fi"
+          }
+        },
+        "alarm_connectivity": {
+          "title": {
+            "en": "Internet connected",
+            "nl": "Internet verbonden"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/kpnbox/assets/images/small.png",
+        "large": "/drivers/kpnbox/assets/images/large.png"
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "pair": [
+        {
+          "id": "connect"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "conditions": [
+      {
+        "id": "internet_connected",
+        "title": {
+          "en": "Internet is !{{connected|disconnected}}",
+          "nl": "Internet is !{{verbonden|niet verbonden}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          }
+        ]
+      },
+      {
+        "id": "firewall_level_is",
+        "title": {
+          "en": "Firewall level is [[level]]",
+          "nl": "Firewallniveau is [[level]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "level",
+            "type": "autocomplete",
+            "title": {
+              "en": "Level",
+              "nl": "Niveau"
+            },
+            "placeholder": {
+              "en": "Select a level",
+              "nl": "Selecteer een niveau"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "reboot",
+        "title": {
+          "en": "Reboot the box",
+          "nl": "Herstart de box"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          }
+        ]
+      },
+      {
+        "id": "set_firewall_level",
+        "title": {
+          "en": "Set firewall level to [[level]]",
+          "nl": "Stel firewallniveau in op [[level]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "level",
+            "type": "autocomplete",
+            "title": {
+              "en": "Level",
+              "nl": "Niveau"
+            },
+            "placeholder": {
+              "en": "Select a level",
+              "nl": "Selecteer een niveau"
+            }
+          }
+        ]
+      },
+      {
+        "id": "start_wps_pairing",
+        "title": {
+          "en": "Start WPS pairing",
+          "nl": "Start WPS-koppeling"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          }
+        ]
+      },
+      {
+        "id": "stop_wps_pairing",
+        "title": {
+          "en": "Stop WPS pairing",
+          "nl": "Stop WPS-koppeling"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          }
+        ]
+      },
+      {
+        "id": "set_internet_access",
+        "title": {
+          "en": "Set internet access for [[mac]]",
+          "nl": "Stel internettoegang in voor [[mac]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "mac",
+            "type": "autocomplete",
+            "title": {
+              "en": "Device",
+              "nl": "Apparaat"
+            },
+            "placeholder": {
+              "en": "Select a connected device",
+              "nl": "Selecteer een verbonden apparaat"
+            }
+          },
+          {
+            "name": "allowed",
+            "type": "checkbox",
+            "title": {
+              "en": "Allow internet access",
+              "nl": "Sta internettoegang toe"
+            },
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "call_method",
+        "title": {
+          "en": "Call API method [[service]].[[method]]",
+          "nl": "Roep API-methode [[service]].[[method]] aan"
+        },
+        "advanced": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "service",
+            "type": "text",
+            "title": {
+              "en": "Service",
+              "nl": "Service"
+            },
+            "placeholder": {
+              "en": "e.g. NMC.Wifi",
+              "nl": "bijv. NMC.Wifi"
+            }
+          },
+          {
+            "name": "method",
+            "type": "text",
+            "title": {
+              "en": "Method",
+              "nl": "Methode"
+            },
+            "placeholder": {
+              "en": "e.g. get",
+              "nl": "bijv. get"
+            }
+          },
+          {
+            "name": "parameters",
+            "type": "text",
+            "title": {
+              "en": "Parameters (JSON)",
+              "nl": "Parameters (JSON)"
+            },
+            "placeholder": {
+              "en": "e.g. {\"Enable\": true} (optional)",
+              "nl": "bijv. {\"Enable\": true} (optioneel)"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

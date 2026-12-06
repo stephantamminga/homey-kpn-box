@@ -1,0 +1,13 @@
+{
+  "name": "com.kpnbox.homey",
+  "version": "1.0.0",
+  "description": "Homey app for the KPN Box (Sagemcom F@st) router, based on the box's local sysbus API",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "devDependencies": {
+    "homey": "^3.0.0"
+  },
+  "license": "MIT"
+}

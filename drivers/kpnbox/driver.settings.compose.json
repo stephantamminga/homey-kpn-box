@@ -1,0 +1,56 @@
+[
+  {
+    "id": "host",
+    "type": "text",
+    "label": {
+      "en": "IP address or hostname",
+      "nl": "IP-adres of hostnaam"
+    },
+    "value": "192.168.2.254",
+    "hint": {
+      "en": "The address of your KPN Box on the local network, e.g. 192.168.2.254",
+      "nl": "Het adres van je KPN Box in het lokale netwerk, bijv. 192.168.2.254"
+    }
+  },
+  {
+    "id": "username",
+    "type": "text",
+    "label": {
+      "en": "Username",
+      "nl": "Gebruikersnaam"
+    },
+    "value": "admin",
+    "hint": {
+      "en": "The admin user of the box (default: admin)",
+      "nl": "De admin-gebruiker van de box (standaard: admin)"
+    }
+  },
+  {
+    "id": "password",
+    "type": "password",
+    "label": {
+      "en": "Password",
+      "nl": "Wachtwoord"
+    },
+    "value": "",
+    "hint": {
+      "en": "The admin password from the sticker on the bottom of the box, or the one you set yourself",
+      "nl": "Het admin-wachtwoord van de sticker op de onderkant van de box, of het wachtwoord dat je zelf hebt ingesteld"
+    }
+  },
+  {
+    "id": "poll_interval",
+    "type": "number",
+    "label": {
+      "en": "Poll interval (seconds)",
+      "nl": "Poll-interval (seconden)"
+    },
+    "value": 30,
+    "min": 10,
+    "max": 3600,
+    "hint": {
+      "en": "How often the box is asked for its current status",
+      "nl": "Hoe vaak de status van de box wordt opgehaald"
+    }
+  }
+]
