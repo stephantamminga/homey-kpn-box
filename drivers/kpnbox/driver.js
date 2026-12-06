@@ -108,11 +108,10 @@ class KPNBoxDriver extends Homey.Driver {
     session.setHandler('list_devices', async () => {
       if (!credentials) throw new Error('Not connected');
       const serial = boxInfo.SerialNumber || credentials.host;
-      const model = [boxInfo.ProductClass, boxInfo.ModelName].filter(Boolean).join(' ');
       const pollInterval = Number(this.homey.settings.get('poll_interval')) || 30;
       return [
         {
-          name: model ? `${model} (${serial})` : `KPN Box (${serial})`,
+          name: 'KPN Box',
           data: {
             id: String(serial),
           },
