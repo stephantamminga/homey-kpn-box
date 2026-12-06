@@ -25,6 +25,8 @@ class KPNBoxDevice extends Homey.Device {
     this._timer = null;
     this._polling = false;
     this._lastConnectivity = null;
+    this._disconnectedSince = null;
+    this._lastDisconnectedForMinute = 0;
 
     try {
       this._api = this._createApi();
@@ -154,6 +156,28 @@ class KPNBoxDevice extends Homey.Device {
         card.trigger(this, {}).catch((err) => this.error('Trigger failed:', err.message));
       }
       this._lastConnectivity = connected;
+
+      // Track how long the internet has been continuously down, and fire
+      // internet_disconnected_for once per whole minute crossed. Homey matches
+      // the state against each flow's "minutes" argument.
+      if (connected) {
+        this._disconnectedSince = null;
+        this._lastDisconnectedForMinute = 0;
+      } else {
+        const now = Date.now();
+        if (this._disconnectedSince === null) {
+          this._disconnectedSince = now;
+          this._lastDisconnectedForMinute = 0;
+        }
+        const elapsedMinutes = Math.floor((now - this._disconnectedSince) / 60000);
+        const card = this.homey.flow.getTriggerCard('internet_disconnected_for');
+        while (this._lastDisconnectedForMinute < elapsedMinutes) {
+          this._lastDisconnectedForMinute += 1;
+          const minutes = this._lastDisconnectedForMinute;
+          card.trigger(this, { minutes }, { minutes })
+            .catch((err) => this.error('Trigger failed:', err.message));
+        }
+      }
 
       // Guest Wi-Fi
       const guestOn = Object.values(guestVaps).some((v) => v && v.Enable === true);

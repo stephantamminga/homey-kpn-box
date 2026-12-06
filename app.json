@@ -361,6 +361,38 @@
             "filter": "driver_id=kpnbox"
           }
         ]
+      },
+      {
+        "id": "internet_disconnected_for",
+        "title": {
+          "en": "Internet disconnected for [[minutes]] minutes",
+          "nl": "Internet al [[minutes]] minuten niet verbonden"
+        },
+        "titleFormatted": {
+          "en": "Internet disconnected for [[minutes]] minutes",
+          "nl": "Internet al [[minutes]] minuten niet verbonden"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=kpnbox"
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "Minutes",
+              "nl": "Minuten"
+            },
+            "placeholder": {
+              "en": "e.g. 10",
+              "nl": "bijv. 10"
+            },
+            "min": 1,
+            "max": 10080
+          }
+        ]
       }
     ],
     "conditions": [
